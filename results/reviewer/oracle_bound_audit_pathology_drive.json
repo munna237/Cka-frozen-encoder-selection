@@ -1,0 +1,294 @@
+{
+ "note": "EXPLORATORY (review response): teacher-level oracle vs score-level fusion",
+ "pools": {
+  "bracs": {
+   "domain": "pathology",
+   "mean_logits": {
+    "fusion_sets": 11,
+    "folds": 5,
+    "rescued_pct_of_inputs": 1.5941730227444513,
+    "rescued_pct_of_all_wrong": 10.547052583724808,
+    "all_wrong_pct_of_inputs": 15.114867495819878,
+    "set_folds_fused_above_oracle": 0,
+    "set_folds_total": 55,
+    "max_fused_minus_oracle_pp": -8.578143360752051,
+    "reproduction_of_registered_record": {
+     "max_abs_dev_pp": 0.0,
+     "set_folds_differing": 0,
+     "set_folds": 55
+    }
+   },
+   "mean_probs": {
+    "fusion_sets": 11,
+    "folds": 5,
+    "rescued_pct_of_inputs": 0.02061430632859204,
+    "rescued_pct_of_all_wrong": 0.1363843006516139,
+    "all_wrong_pct_of_inputs": 15.114867495819878,
+    "set_folds_fused_above_oracle": 0,
+    "set_folds_total": 55,
+    "max_fused_minus_oracle_pp": -7.6045627376425955,
+    "reproduction_of_registered_record": {
+     "max_abs_dev_pp": 0.0,
+     "set_folds_differing": 0,
+     "set_folds": 55
+    }
+   },
+   "class_conditional": {
+    "fusion_sets": 11,
+    "folds": 5,
+    "rescued_pct_of_inputs": 0.5061957442909824,
+    "rescued_pct_of_all_wrong": 3.348992271556296,
+    "all_wrong_pct_of_inputs": 15.114867495819878,
+    "set_folds_fused_above_oracle": 0,
+    "set_folds_total": 55,
+    "max_fused_minus_oracle_pp": -5.961754780652413,
+    "reproduction_of_registered_record": {
+     "max_abs_dev_pp": 0.11248593925758144,
+     "set_folds_differing": 1,
+     "set_folds": 55
+    }
+   }
+  },
+  "crc_val_7k": {
+   "domain": "pathology",
+   "mean_logits": {
+    "fusion_sets": 11,
+    "folds": 5,
+    "rescued_pct_of_inputs": 0.0025322866548493288,
+    "rescued_pct_of_all_wrong": 20.0,
+    "all_wrong_pct_of_inputs": 0.012661433274246644,
+    "set_folds_fused_above_oracle": 0,
+    "set_folds_total": 55,
+    "max_fused_minus_oracle_pp": 0.0,
+    "reproduction_of_registered_record": {
+     "max_abs_dev_pp": 0.0,
+     "set_folds_differing": 0,
+     "set_folds": 55
+    }
+   },
+   "mean_probs": {
+    "fusion_sets": 11,
+    "folds": 5,
+    "rescued_pct_of_inputs": 0.0,
+    "rescued_pct_of_all_wrong": 0.0,
+    "all_wrong_pct_of_inputs": 0.012661433274246644,
+    "set_folds_fused_above_oracle": 0,
+    "set_folds_total": 55,
+    "max_fused_minus_oracle_pp": 0.0,
+    "reproduction_of_registered_record": {
+     "max_abs_dev_pp": 0.0,
+     "set_folds_differing": 0,
+     "set_folds": 55
+    }
+   },
+   "class_conditional": {
+    "fusion_sets": 11,
+    "folds": 5,
+    "rescued_pct_of_inputs": 0.0,
+    "rescued_pct_of_all_wrong": 0.0,
+    "all_wrong_pct_of_inputs": 0.012661433274246644,
+    "set_folds_fused_above_oracle": 0,
+    "set_folds_total": 55,
+    "max_fused_minus_oracle_pp": 0.0,
+    "reproduction_of_registered_record": {
+     "max_abs_dev_pp": 0.0,
+     "set_folds_differing": 0,
+     "set_folds": 55
+    }
+   }
+  },
+  "mhist": {
+   "domain": "pathology",
+   "mean_logits": {
+    "fusion_sets": 11,
+    "folds": 5,
+    "rescued_pct_of_inputs": 1.681472081218274,
+    "rescued_pct_of_all_wrong": 35.657492354740064,
+    "all_wrong_pct_of_inputs": 4.715620673742501,
+    "set_folds_fused_above_oracle": 0,
+    "set_folds_total": 55,
+    "max_fused_minus_oracle_pp": -15.555555555555557,
+    "reproduction_of_registered_record": {
+     "max_abs_dev_pp": 0.0,
+     "set_folds_differing": 0,
+     "set_folds": 55
+    }
+   },
+   "mean_probs": {
+    "fusion_sets": 11,
+    "folds": 5,
+    "rescued_pct_of_inputs": 0.0,
+    "rescued_pct_of_all_wrong": 0.0,
+    "all_wrong_pct_of_inputs": 4.715620673742501,
+    "set_folds_fused_above_oracle": 0,
+    "set_folds_total": 55,
+    "max_fused_minus_oracle_pp": -3.8034865293185476,
+    "reproduction_of_registered_record": {
+     "max_abs_dev_pp": 0.0,
+     "set_folds_differing": 0,
+     "set_folds": 55
+    }
+   },
+   "class_conditional": {
+    "fusion_sets": 11,
+    "folds": 5,
+    "rescued_pct_of_inputs": 0.0,
+    "rescued_pct_of_all_wrong": 0.0,
+    "all_wrong_pct_of_inputs": 4.715620673742501,
+    "set_folds_fused_above_oracle": 0,
+    "set_folds_total": 55,
+    "max_fused_minus_oracle_pp": -3.650793650793645,
+    "reproduction_of_registered_record": {
+     "max_abs_dev_pp": 0.0,
+     "set_folds_differing": 0,
+     "set_folds": 55
+    }
+   }
+  },
+  "nct_crc_100k": {
+   "domain": "pathology",
+   "mean_logits": {
+    "fusion_sets": 11,
+    "folds": 5,
+    "rescued_pct_of_inputs": 0.005,
+    "rescued_pct_of_all_wrong": 3.571428571428571,
+    "all_wrong_pct_of_inputs": 0.13999999999999999,
+    "set_folds_fused_above_oracle": 0,
+    "set_folds_total": 55,
+    "max_fused_minus_oracle_pp": 0.0,
+    "reproduction_of_registered_record": {
+     "max_abs_dev_pp": 0.0,
+     "set_folds_differing": 0,
+     "set_folds": 55
+    }
+   },
+   "mean_probs": {
+    "fusion_sets": 11,
+    "folds": 5,
+    "rescued_pct_of_inputs": 0.0,
+    "rescued_pct_of_all_wrong": 0.0,
+    "all_wrong_pct_of_inputs": 0.13999999999999999,
+    "set_folds_fused_above_oracle": 0,
+    "set_folds_total": 55,
+    "max_fused_minus_oracle_pp": -0.024999999999991473,
+    "reproduction_of_registered_record": {
+     "max_abs_dev_pp": 0.0,
+     "set_folds_differing": 0,
+     "set_folds": 55
+    }
+   },
+   "class_conditional": {
+    "fusion_sets": 11,
+    "folds": 5,
+    "rescued_pct_of_inputs": 0.0018181818181818182,
+    "rescued_pct_of_all_wrong": 1.2987012987012987,
+    "all_wrong_pct_of_inputs": 0.13999999999999999,
+    "set_folds_fused_above_oracle": 3,
+    "set_folds_total": 55,
+    "max_fused_minus_oracle_pp": 0.024999999999991473,
+    "reproduction_of_registered_record": {
+     "max_abs_dev_pp": 0.0,
+     "set_folds_differing": 0,
+     "set_folds": 55
+    }
+   }
+  },
+  "pcam": {
+   "domain": "pathology",
+   "mean_logits": {
+    "fusion_sets": 11,
+    "folds": 5,
+    "rescued_pct_of_inputs": 0.4672702240393842,
+    "rescued_pct_of_all_wrong": 8.881057268722467,
+    "all_wrong_pct_of_inputs": 5.261425637745051,
+    "set_folds_fused_above_oracle": 0,
+    "set_folds_total": 55,
+    "max_fused_minus_oracle_pp": -0.8600917431192556,
+    "reproduction_of_registered_record": {
+     "max_abs_dev_pp": 0.0,
+     "set_folds_differing": 0,
+     "set_folds": 55
+    }
+   },
+   "mean_probs": {
+    "fusion_sets": 11,
+    "folds": 5,
+    "rescued_pct_of_inputs": 0.0,
+    "rescued_pct_of_all_wrong": 0.0,
+    "all_wrong_pct_of_inputs": 5.261425637745051,
+    "set_folds_fused_above_oracle": 0,
+    "set_folds_total": 55,
+    "max_fused_minus_oracle_pp": -1.7672151127361388,
+    "reproduction_of_registered_record": {
+     "max_abs_dev_pp": 0.0,
+     "set_folds_differing": 0,
+     "set_folds": 55
+    }
+   },
+   "class_conditional": {
+    "fusion_sets": 11,
+    "folds": 5,
+    "rescued_pct_of_inputs": 0.7583869906036037,
+    "rescued_pct_of_all_wrong": 14.41409691629956,
+    "all_wrong_pct_of_inputs": 5.261425637745051,
+    "set_folds_fused_above_oracle": 0,
+    "set_folds_total": 55,
+    "max_fused_minus_oracle_pp": -0.1575866726699786,
+    "reproduction_of_registered_record": {
+     "max_abs_dev_pp": 0.0,
+     "set_folds_differing": 0,
+     "set_folds": 55
+    }
+   }
+  },
+  "sicapv2": {
+   "domain": "pathology",
+   "mean_logits": {
+    "fusion_sets": 11,
+    "folds": 5,
+    "rescued_pct_of_inputs": 1.5712124974603245,
+    "rescued_pct_of_all_wrong": 23.46594740391099,
+    "all_wrong_pct_of_inputs": 6.695713027970291,
+    "set_folds_fused_above_oracle": 0,
+    "set_folds_total": 55,
+    "max_fused_minus_oracle_pp": -6.807990216061967,
+    "reproduction_of_registered_record": {
+     "max_abs_dev_pp": 0.0,
+     "set_folds_differing": 0,
+     "set_folds": 55
+    }
+   },
+   "mean_probs": {
+    "fusion_sets": 11,
+    "folds": 5,
+    "rescued_pct_of_inputs": 0.0030099856273186295,
+    "rescued_pct_of_all_wrong": 0.04495392222971454,
+    "all_wrong_pct_of_inputs": 6.695713027970291,
+    "set_folds_fused_above_oracle": 0,
+    "set_folds_total": 55,
+    "max_fused_minus_oracle_pp": -4.728903383611907,
+    "reproduction_of_registered_record": {
+     "max_abs_dev_pp": 0.0,
+     "set_folds_differing": 0,
+     "set_folds": 55
+    }
+   },
+   "class_conditional": {
+    "fusion_sets": 11,
+    "folds": 5,
+    "rescued_pct_of_inputs": 0.3476533399553017,
+    "rescued_pct_of_all_wrong": 5.192178017532029,
+    "all_wrong_pct_of_inputs": 6.695713027970291,
+    "set_folds_fused_above_oracle": 0,
+    "set_folds_total": 55,
+    "max_fused_minus_oracle_pp": -3.0982470444353822,
+    "reproduction_of_registered_record": {
+     "max_abs_dev_pp": 0.0,
+     "set_folds_differing": 0,
+     "set_folds": 55
+    }
+   }
+  }
+ },
+ "unauditable": {}
+}
