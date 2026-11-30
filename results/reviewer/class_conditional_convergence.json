@@ -62,6 +62,76 @@
     "resnet50",
     "vit_mae"
    ]
+  },
+  "cifar100": {
+   "budgets": {
+    "500": {
+     "fits": 20,
+     "converged": 19,
+     "max_iterations_used": 500,
+     "pair_diffs": {
+      "openclip_h14|convnext_l": -0.07500000000000284,
+      "openclip_h14|dinov2_b": 0.039999999999997725
+     }
+    },
+    "20000": {
+     "fits": 20,
+     "converged": 20,
+     "max_iterations_used": 512,
+     "pair_diffs": {
+      "openclip_h14|convnext_l": -0.07500000000000284,
+      "openclip_h14|dinov2_b": 0.039999999999997725
+     }
+    }
+   },
+   "registered_pair_diffs": {
+    "openclip_h14|convnext_l": -0.08000000000000114,
+    "openclip_h14|dinov2_b": 0.030000000000001137
+   },
+   "refit500_max_abs_dev_from_registered": 0.009999999999996588,
+   "candidates_refitted": [
+    "convnext_l",
+    "dinov2_b",
+    "openclip_h14"
+   ]
   }
+ },
+ "estimands_registered": {
+  "all_pairs": {
+   "estimate": -0.2350614378408213,
+   "ci": [
+    -0.5001602107261174,
+    0.030037335044474783
+   ],
+   "p": 0.07869466136756849
+  },
+  "primary": {
+   "estimate": -0.553278275452549,
+   "ci": [
+    -1.111291350781221,
+    0.004734799876122797
+   ],
+   "p": 0.051763198870068035
+  },
+  "tost_tightest": 0.5
+ },
+ "estimands_with_converged_refits": {
+  "all_pairs": {
+   "estimate": -0.23252343691751318,
+   "ci": [
+    -0.4954172983538675,
+    0.03037042451884117
+   ],
+   "p": 0.0793795230245884
+  },
+  "primary": {
+   "estimate": -0.5463346614237279,
+   "ci": [
+    -1.0952667331339137,
+    0.0025974102864579907
+   ],
+   "p": 0.05097637616362969
+  },
+  "tost_tightest": 0.5
  }
 }
