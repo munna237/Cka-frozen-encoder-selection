@@ -1,0 +1,70 @@
+"""Supplementary Table S16 (teacher-level oracle vs score-level fusion) from the audit output.
+
+Reads results/reviewer/oracle_bound_audit.json (written by code/oracle_bound_audit.py),
+refuses to run unless the audit is marked complete with all 20 pools and all three
+rules, and writes the LaTeX table exactly as it appears in the supplement, together
+with the maxima quoted in Section VI-E9 of the paper and in the response letter.
+
+    python code/make_table_s16.py  ->  results/reviewer/table_S16_oracle.tex
+                                       results/reviewer/oracle_quoted_numbers.json
+"""
+
+import json
+import os
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RD = os.path.join(REPO, "results", "reviewer")
+RULES = ("mean_logits", "mean_probs", "class_conditional")
+ORDER = [("bracs", "BRACS"), ("sicapv2", "SICAPv2"), ("mhist", "MHIST"), ("crc_val_7k", "CRC-VAL-HE-7K"),
+         ("nct_crc_100k", "NCT-CRC-HE-100K"), ("pcam", "PCam"), ("dtd", "DTD"), ("aircraft", "FGVC-Aircraft"),
+         ("eurosat", "EuroSAT"), ("pets", "Oxford Pets"), ("food101", "Food-101"), ("cifar100", "CIFAR-100"),
+         ("gtsrb", "GTSRB"), ("country211", "Country211"), ("emotion", "Emotion"), ("ag_news", "AG News"),
+         ("banking77", "Banking77"), ("trec_coarse", "TREC"), ("newsgroups20", "20 Newsgroups"), ("sst5", "SST-5")]
+
+HEAD = r"""\begin{table}[!htb]
+\caption{Exploratory: inputs rescued by fusion and set-folds above the teacher-level oracle, by pool and fusion rule. Rescued inputs are inputs on which every teacher in the fusion set is top-1 incorrect but the fused prediction is correct, pooled over every fusion set of the registered analysis and every fold. Two denominators are shown: \% all, rescued inputs as a percentage of all inputs; \% all-wrong, rescued inputs as a percentage of the inputs every teacher in the set misclassifies. $>$Oracle: set-folds whose fused accuracy exceeds the teacher-level oracle.}
+\label{tab:oracle}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{l ccc ccc ccc}
+\toprule
+& \multicolumn{3}{c}{\textbf{Logit averaging}} & \multicolumn{3}{c}{\textbf{Probability averaging}} & \multicolumn{3}{c}{\textbf{Class-conditional}} \\
+\cmidrule(lr){2-4} \cmidrule(lr){5-7} \cmidrule(lr){8-10}
+\textbf{Pool} & """ + " & ".join([r"\shortstack{\textbf{Rescued,}\\\textbf{\% all}} & \shortstack{\textbf{Rescued,}\\\textbf{\% all-wrong}} & \textbf{$>$Oracle}"] * 3) + r""" \\
+\midrule"""
+TAIL = "\\bottomrule\n\\end{tabular}\n\\end{table}"
+
+
+def main():
+    a = json.load(open(os.path.join(RD, "oracle_bound_audit.json")))
+    st = a.get("status", {})
+    assert st.get("complete") and len(a["pools"]) == 20 and not a["unauditable"], "audit is not complete"
+    assert all(r in a["pools"][p] for p, _ in ORDER for r in RULES), "a pool is missing a rule"
+    rows = []
+    for key, label in ORDER:
+        cells = []
+        for r in RULES:
+            s = a["pools"][key][r]
+            cells += [f"{s['rescued_pct_of_inputs']:.2f}", f"{(s['rescued_pct_of_all_wrong'] or 0):.1f}",
+                      f"{s['set_folds_fused_above_oracle']}/{s['set_folds_total']}"]
+        rows.append(label + " & " + " & ".join(cells) + r" \\")
+    open(os.path.join(RD, "table_S16_oracle.tex"), "w").write(HEAD + "\n" + "\n".join(rows) + "\n" + TAIL + "\n")
+
+    q = {}
+    for r in RULES:
+        v = {p: a["pools"][p][r] for p in a["pools"]}
+        mi = max(v, key=lambda p: v[p]["rescued_pct_of_inputs"])
+        mw = max(v, key=lambda p: v[p]["rescued_pct_of_all_wrong"] or 0)
+        q[r] = {"max_rescued_pct_of_all_inputs": [round(v[mi]["rescued_pct_of_inputs"], 3), mi],
+                "max_rescued_pct_of_all_wrong_inputs": [round(v[mw]["rescued_pct_of_all_wrong"], 2), mw],
+                "set_folds_fused_above_oracle": f"{sum(x['set_folds_fused_above_oracle'] for x in v.values())}/"
+                                                f"{sum(x['set_folds_total'] for x in v.values())}",
+                "max_fused_minus_oracle_pp": round(max(x["max_fused_minus_oracle_pp"] for x in v.values()), 3)}
+    json.dump({"source": "results/reviewer/oracle_bound_audit.json (status: complete)", "by_rule": q},
+              open(os.path.join(RD, "oracle_quoted_numbers.json"), "w"), indent=1)
+    print(json.dumps(q, indent=1))
+
+
+if __name__ == "__main__":
+    main()

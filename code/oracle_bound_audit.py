@@ -157,11 +157,18 @@ def main(argv=None):
 
 
 def write_md(res):
-    L = ["# Teacher-level oracle versus score-level fusion (EXPLORATORY; review response)", "",
+    L = ["# Teacher-level oracle versus score-level fusion (EXPLORATORY; review response)", ""]
+    st = res.get("status")
+    if st and st.get("complete"):
+        L += [f"**Status: complete.** All {st['pools']} pools, all three fusion rules, {st['set_folds_per_rule']} set-folds per rule. "
+              "Earlier commits marked \"partial\" or \"in progress\" were snapshots taken while the run was going; this file and "
+              "`oracle_bound_audit.json` are the final result, from which every number in Section VI-E9 and Supplementary "
+              "Table S16 is generated.", ""]
+    L += [
          "Rescued: inputs on which every teacher in the fusion set is top-1 incorrect but the fused prediction is "
          "correct, over every fusion set of the registered analysis (base, and base plus each candidate) and every "
          "fold. Above oracle: set-folds whose fused accuracy exceeds the teacher-level oracle.", "",
-         "| pool | domain | rule | rescued (% of inputs) | rescued (% of all-wrong) | above oracle | max fused - oracle (pp) |",
+         "| pool | domain | rule | rescued (% of all inputs) | rescued (% of the inputs every teacher in the set misclassifies) | above oracle | max fused - oracle (pp) |",
          "|---|---|---|---|---|---|---|"]
     for p, v in res["pools"].items():
         for rule in RULES:

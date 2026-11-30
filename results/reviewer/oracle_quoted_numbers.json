@@ -1,0 +1,41 @@
+{
+ "source": "results/reviewer/oracle_bound_audit.json (status: complete)",
+ "by_rule": {
+  "mean_logits": {
+   "max_rescued_pct_of_all_inputs": [
+    2.535,
+    "sst5"
+   ],
+   "max_rescued_pct_of_all_wrong_inputs": [
+    35.66,
+    "mhist"
+   ],
+   "set_folds_fused_above_oracle": "0/930",
+   "max_fused_minus_oracle_pp": 0.0
+  },
+  "mean_probs": {
+   "max_rescued_pct_of_all_inputs": [
+    0.238,
+    "sst5"
+   ],
+   "max_rescued_pct_of_all_wrong_inputs": [
+    0.97,
+    "dtd"
+   ],
+   "set_folds_fused_above_oracle": "0/930",
+   "max_fused_minus_oracle_pp": 0.0
+  },
+  "class_conditional": {
+   "max_rescued_pct_of_all_inputs": [
+    2.206,
+    "country211"
+   ],
+   "max_rescued_pct_of_all_wrong_inputs": [
+    16.33,
+    "gtsrb"
+   ],
+   "set_folds_fused_above_oracle": "3/930",
+   "max_fused_minus_oracle_pp": 0.025
+  }
+ }
+}

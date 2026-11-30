@@ -1,0 +1,35 @@
+\begin{table}[!htb]
+\caption{Exploratory: inputs rescued by fusion and set-folds above the teacher-level oracle, by pool and fusion rule. Rescued inputs are inputs on which every teacher in the fusion set is top-1 incorrect but the fused prediction is correct, pooled over every fusion set of the registered analysis and every fold. Two denominators are shown: \% all, rescued inputs as a percentage of all inputs; \% all-wrong, rescued inputs as a percentage of the inputs every teacher in the set misclassifies. $>$Oracle: set-folds whose fused accuracy exceeds the teacher-level oracle.}
+\label{tab:oracle}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{l ccc ccc ccc}
+\toprule
+& \multicolumn{3}{c}{\textbf{Logit averaging}} & \multicolumn{3}{c}{\textbf{Probability averaging}} & \multicolumn{3}{c}{\textbf{Class-conditional}} \\
+\cmidrule(lr){2-4} \cmidrule(lr){5-7} \cmidrule(lr){8-10}
+\textbf{Pool} & \shortstack{\textbf{Rescued,}\\\textbf{\% all}} & \shortstack{\textbf{Rescued,}\\\textbf{\% all-wrong}} & \textbf{$>$Oracle} & \shortstack{\textbf{Rescued,}\\\textbf{\% all}} & \shortstack{\textbf{Rescued,}\\\textbf{\% all-wrong}} & \textbf{$>$Oracle} & \shortstack{\textbf{Rescued,}\\\textbf{\% all}} & \shortstack{\textbf{Rescued,}\\\textbf{\% all-wrong}} & \textbf{$>$Oracle} \\
+\midrule
+BRACS & 1.59 & 10.5 & 0/55 & 0.02 & 0.1 & 0/55 & 0.51 & 3.3 & 0/55 \\
+SICAPv2 & 1.57 & 23.5 & 0/55 & 0.00 & 0.0 & 0/55 & 0.35 & 5.2 & 0/55 \\
+MHIST & 1.68 & 35.7 & 0/55 & 0.00 & 0.0 & 0/55 & 0.00 & 0.0 & 0/55 \\
+CRC-VAL-HE-7K & 0.00 & 20.0 & 0/55 & 0.00 & 0.0 & 0/55 & 0.00 & 0.0 & 0/55 \\
+NCT-CRC-HE-100K & 0.01 & 3.6 & 0/55 & 0.00 & 0.0 & 0/55 & 0.00 & 1.3 & 3/55 \\
+PCam & 0.47 & 8.9 & 0/55 & 0.00 & 0.0 & 0/55 & 0.76 & 14.4 & 0/55 \\
+DTD & 0.60 & 6.2 & 0/45 & 0.09 & 1.0 & 0/45 & 0.71 & 7.2 & 0/45 \\
+FGVC-Aircraft & 1.46 & 8.5 & 0/45 & 0.15 & 0.9 & 0/45 & 1.42 & 8.3 & 0/45 \\
+EuroSAT & 0.04 & 5.6 & 0/45 & 0.00 & 0.2 & 0/45 & 0.02 & 3.0 & 0/45 \\
+Oxford Pets & 0.03 & 2.7 & 0/45 & 0.00 & 0.0 & 0/45 & 0.08 & 6.8 & 0/45 \\
+Food-101 & 0.30 & 5.7 & 0/45 & 0.02 & 0.4 & 0/45 & 0.19 & 3.7 & 0/45 \\
+CIFAR-100 & 0.20 & 5.1 & 0/45 & 0.02 & 0.4 & 0/45 & 0.15 & 3.8 & 0/45 \\
+GTSRB & 0.02 & 21.4 & 0/45 & 0.00 & 0.5 & 0/45 & 0.02 & 16.3 & 0/45 \\
+Country211 & 2.17 & 3.7 & 0/45 & 0.16 & 0.3 & 0/45 & 2.21 & 3.7 & 0/45 \\
+Emotion & 2.23 & 18.0 & 0/40 & 0.09 & 0.8 & 0/40 & 0.49 & 4.0 & 0/40 \\
+AG News & 0.09 & 1.8 & 0/40 & 0.01 & 0.1 & 0/40 & 0.03 & 0.7 & 0/40 \\
+Banking77 & 0.23 & 5.1 & 0/40 & 0.01 & 0.2 & 0/40 & 0.07 & 1.6 & 0/40 \\
+TREC & 0.50 & 13.0 & 0/40 & 0.00 & 0.1 & 0/40 & 0.16 & 4.2 & 0/40 \\
+20 Newsgroups & 0.72 & 4.7 & 0/40 & 0.03 & 0.2 & 0/40 & 0.67 & 4.4 & 0/40 \\
+SST-5 & 2.54 & 8.5 & 0/40 & 0.24 & 0.8 & 0/40 & 1.06 & 3.6 & 0/40 \\
+\bottomrule
+\end{tabular}
+\end{table}

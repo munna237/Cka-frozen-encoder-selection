@@ -811,5 +811,17 @@
  "sources": {
   "vision_text": "Zenodo heldout_logits.zip (10.5281/zenodo.24377082), this environment",
   "pathology": "project Drive (gated encoders' logits), oracle_bound_audit_pathology_drive.json"
+ },
+ "status": {
+  "complete": true,
+  "pools": 20,
+  "rules": [
+   "mean_logits",
+   "mean_probs",
+   "class_conditional"
+  ],
+  "set_folds_per_rule": 930,
+  "completed_in_commit_after": "6d44c09 (Oracle-bound audit complete: all 20 pools, three fusion rules)",
+  "note": "Earlier commits labelled 'partial' or 'in progress' were snapshots while the run was going; this file is the final result and the source of every number in Section VI-E9 and Supplementary Table S16."
  }
 }
