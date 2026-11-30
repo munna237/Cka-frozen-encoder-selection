@@ -11,7 +11,12 @@
     "all_wrong_pct_of_inputs": 4.8706249999999995,
     "set_folds_fused_above_oracle": 0,
     "set_folds_total": 40,
-    "max_fused_minus_oracle_pp": -3.549999999999997
+    "max_fused_minus_oracle_pp": -3.549999999999997,
+    "reproduction_of_registered_record": {
+     "max_abs_dev_pp": 0.0,
+     "set_folds_differing": 0,
+     "set_folds": 40
+    }
    },
    "mean_probs": {
     "fusion_sets": 8,
@@ -21,7 +26,12 @@
     "all_wrong_pct_of_inputs": 4.8706249999999995,
     "set_folds_fused_above_oracle": 0,
     "set_folds_total": 40,
-    "max_fused_minus_oracle_pp": -2.9250000000000114
+    "max_fused_minus_oracle_pp": -2.9250000000000114,
+    "reproduction_of_registered_record": {
+     "max_abs_dev_pp": 0.0,
+     "set_folds_differing": 0,
+     "set_folds": 40
+    }
    },
    "class_conditional": {
     "fusion_sets": 8,
@@ -31,7 +41,12 @@
     "all_wrong_pct_of_inputs": 4.8706249999999995,
     "set_folds_fused_above_oracle": 0,
     "set_folds_total": 40,
-    "max_fused_minus_oracle_pp": -2.450000000000003
+    "max_fused_minus_oracle_pp": -2.450000000000003,
+    "reproduction_of_registered_record": {
+     "max_abs_dev_pp": 0.0,
+     "set_folds_differing": 0,
+     "set_folds": 40
+    }
    }
   },
   "aircraft": {
@@ -44,7 +59,12 @@
     "all_wrong_pct_of_inputs": 17.03992534826368,
     "set_folds_fused_above_oracle": 0,
     "set_folds_total": 45,
-    "max_fused_minus_oracle_pp": -7.646176911544217
+    "max_fused_minus_oracle_pp": -7.646176911544217,
+    "reproduction_of_registered_record": {
+     "max_abs_dev_pp": 0.0,
+     "set_folds_differing": 0,
+     "set_folds": 45
+    }
    },
    "mean_probs": {
     "fusion_sets": 9,
@@ -54,7 +74,12 @@
     "all_wrong_pct_of_inputs": 17.03992534826368,
     "set_folds_fused_above_oracle": 0,
     "set_folds_total": 45,
-    "max_fused_minus_oracle_pp": -5.997001499250388
+    "max_fused_minus_oracle_pp": -5.997001499250388,
+    "reproduction_of_registered_record": {
+     "max_abs_dev_pp": 0.0,
+     "set_folds_differing": 0,
+     "set_folds": 45
+    }
    },
    "class_conditional": {
     "fusion_sets": 9,
@@ -64,7 +89,12 @@
     "all_wrong_pct_of_inputs": 17.03992534826368,
     "set_folds_fused_above_oracle": 0,
     "set_folds_total": 45,
-    "max_fused_minus_oracle_pp": -4.497751124437798
+    "max_fused_minus_oracle_pp": -4.497751124437798,
+    "reproduction_of_registered_record": {
+     "max_abs_dev_pp": 0.0,
+     "set_folds_differing": 0,
+     "set_folds": 45
+    }
    }
   },
   "banking77": {
@@ -77,7 +107,12 @@
     "all_wrong_pct_of_inputs": 4.489392574802362,
     "set_folds_fused_above_oracle": 0,
     "set_folds_total": 40,
-    "max_fused_minus_oracle_pp": -1.9019019019018941
+    "max_fused_minus_oracle_pp": -1.9019019019018941,
+    "reproduction_of_registered_record": {
+     "max_abs_dev_pp": 0.0,
+     "set_folds_differing": 0,
+     "set_folds": 40
+    }
    },
    "mean_probs": {
     "fusion_sets": 8,
@@ -87,7 +122,12 @@
     "all_wrong_pct_of_inputs": 4.489392574802362,
     "set_folds_fused_above_oracle": 0,
     "set_folds_total": 40,
-    "max_fused_minus_oracle_pp": -1.1011011011011078
+    "max_fused_minus_oracle_pp": -1.1011011011011078,
+    "reproduction_of_registered_record": {
+     "max_abs_dev_pp": 0.0,
+     "set_folds_differing": 0,
+     "set_folds": 40
+    }
    },
    "class_conditional": {
     "fusion_sets": 8,
@@ -97,7 +137,12 @@
     "all_wrong_pct_of_inputs": 4.489392574802362,
     "set_folds_fused_above_oracle": 0,
     "set_folds_total": 40,
-    "max_fused_minus_oracle_pp": -1.3513513513513402
+    "max_fused_minus_oracle_pp": -1.3513513513513402,
+    "reproduction_of_registered_record": {
+     "max_abs_dev_pp": 0.0,
+     "set_folds_differing": 0,
+     "set_folds": 40
+    }
    }
   },
   "cifar100": {
@@ -110,7 +155,12 @@
     "all_wrong_pct_of_inputs": 3.8433333333333333,
     "set_folds_fused_above_oracle": 0,
     "set_folds_total": 45,
-    "max_fused_minus_oracle_pp": -2.174999999999997
+    "max_fused_minus_oracle_pp": -2.174999999999997,
+    "reproduction_of_registered_record": {
+     "max_abs_dev_pp": 0.0,
+     "set_folds_differing": 0,
+     "set_folds": 45
+    }
    },
    "mean_probs": {
     "fusion_sets": 9,
@@ -120,7 +170,12 @@
     "all_wrong_pct_of_inputs": 3.8433333333333333,
     "set_folds_fused_above_oracle": 0,
     "set_folds_total": 45,
-    "max_fused_minus_oracle_pp": -2.0999999999999943
+    "max_fused_minus_oracle_pp": -2.0999999999999943,
+    "reproduction_of_registered_record": {
+     "max_abs_dev_pp": 0.0,
+     "set_folds_differing": 0,
+     "set_folds": 45
+    }
    },
    "class_conditional": {
     "fusion_sets": 9,
@@ -148,7 +203,12 @@
     "all_wrong_pct_of_inputs": 59.318888888888885,
     "set_folds_fused_above_oracle": 0,
     "set_folds_total": 45,
-    "max_fused_minus_oracle_pp": -6.100000000000001
+    "max_fused_minus_oracle_pp": -6.100000000000001,
+    "reproduction_of_registered_record": {
+     "max_abs_dev_pp": 0.0,
+     "set_folds_differing": 0,
+     "set_folds": 45
+    }
    },
    "mean_probs": {
     "fusion_sets": 9,
@@ -158,7 +218,12 @@
     "all_wrong_pct_of_inputs": 59.318888888888885,
     "set_folds_fused_above_oracle": 0,
     "set_folds_total": 45,
-    "max_fused_minus_oracle_pp": -5.249999999999993
+    "max_fused_minus_oracle_pp": -5.249999999999993,
+    "reproduction_of_registered_record": {
+     "max_abs_dev_pp": 0.0,
+     "set_folds_differing": 0,
+     "set_folds": 45
+    }
    },
    "class_conditional": {
     "fusion_sets": 9,
@@ -186,7 +251,12 @@
     "all_wrong_pct_of_inputs": 9.787234042553191,
     "set_folds_fused_above_oracle": 0,
     "set_folds_total": 45,
-    "max_fused_minus_oracle_pp": -2.3936170212765973
+    "max_fused_minus_oracle_pp": -2.3936170212765973,
+    "reproduction_of_registered_record": {
+     "max_abs_dev_pp": 0.0,
+     "set_folds_differing": 0,
+     "set_folds": 45
+    }
    },
    "mean_probs": {
     "fusion_sets": 9,
@@ -196,7 +266,12 @@
     "all_wrong_pct_of_inputs": 9.787234042553191,
     "set_folds_fused_above_oracle": 0,
     "set_folds_total": 45,
-    "max_fused_minus_oracle_pp": -1.5957446808510696
+    "max_fused_minus_oracle_pp": -1.5957446808510696,
+    "reproduction_of_registered_record": {
+     "max_abs_dev_pp": 0.0,
+     "set_folds_differing": 0,
+     "set_folds": 45
+    }
    },
    "class_conditional": {
     "fusion_sets": 9,
@@ -224,7 +299,12 @@
     "all_wrong_pct_of_inputs": 12.371875000000001,
     "set_folds_fused_above_oracle": 0,
     "set_folds_total": 40,
-    "max_fused_minus_oracle_pp": -20.15625
+    "max_fused_minus_oracle_pp": -20.15625,
+    "reproduction_of_registered_record": {
+     "max_abs_dev_pp": 0.0,
+     "set_folds_differing": 0,
+     "set_folds": 40
+    }
    },
    "mean_probs": {
     "fusion_sets": 8,
@@ -234,7 +314,12 @@
     "all_wrong_pct_of_inputs": 12.371875000000001,
     "set_folds_fused_above_oracle": 0,
     "set_folds_total": 40,
-    "max_fused_minus_oracle_pp": -7.84375
+    "max_fused_minus_oracle_pp": -7.84375,
+    "reproduction_of_registered_record": {
+     "max_abs_dev_pp": 0.0,
+     "set_folds_differing": 0,
+     "set_folds": 40
+    }
    },
    "class_conditional": {
     "fusion_sets": 8,
@@ -262,7 +347,12 @@
     "all_wrong_pct_of_inputs": 0.6494444444444444,
     "set_folds_fused_above_oracle": 0,
     "set_folds_total": 45,
-    "max_fused_minus_oracle_pp": -0.9000000000000057
+    "max_fused_minus_oracle_pp": -0.9000000000000057,
+    "reproduction_of_registered_record": {
+     "max_abs_dev_pp": 0.0,
+     "set_folds_differing": 0,
+     "set_folds": 45
+    }
    },
    "mean_probs": {
     "fusion_sets": 9,
@@ -272,7 +362,12 @@
     "all_wrong_pct_of_inputs": 0.6494444444444444,
     "set_folds_fused_above_oracle": 0,
     "set_folds_total": 45,
-    "max_fused_minus_oracle_pp": -0.5750000000000028
+    "max_fused_minus_oracle_pp": -0.5750000000000028,
+    "reproduction_of_registered_record": {
+     "max_abs_dev_pp": 0.0,
+     "set_folds_differing": 0,
+     "set_folds": 45
+    }
    },
    "class_conditional": {
     "fusion_sets": 9,
@@ -300,7 +395,12 @@
     "all_wrong_pct_of_inputs": 5.182777777777778,
     "set_folds_fused_above_oracle": 0,
     "set_folds_total": 45,
-    "max_fused_minus_oracle_pp": -2.3249999999999886
+    "max_fused_minus_oracle_pp": -2.3249999999999886,
+    "reproduction_of_registered_record": {
+     "max_abs_dev_pp": 0.0,
+     "set_folds_differing": 0,
+     "set_folds": 45
+    }
    },
    "mean_probs": {
     "fusion_sets": 9,
@@ -310,7 +410,12 @@
     "all_wrong_pct_of_inputs": 5.182777777777778,
     "set_folds_fused_above_oracle": 0,
     "set_folds_total": 45,
-    "max_fused_minus_oracle_pp": -1.6749999999999972
+    "max_fused_minus_oracle_pp": -1.6749999999999972,
+    "reproduction_of_registered_record": {
+     "max_abs_dev_pp": 0.0,
+     "set_folds_differing": 0,
+     "set_folds": 45
+    }
    },
    "class_conditional": {
     "fusion_sets": 9,
@@ -338,7 +443,12 @@
     "all_wrong_pct_of_inputs": 0.10888888888888888,
     "set_folds_fused_above_oracle": 0,
     "set_folds_total": 45,
-    "max_fused_minus_oracle_pp": -0.2750000000000057
+    "max_fused_minus_oracle_pp": -0.2750000000000057,
+    "reproduction_of_registered_record": {
+     "max_abs_dev_pp": 0.0,
+     "set_folds_differing": 0,
+     "set_folds": 45
+    }
    },
    "mean_probs": {
     "fusion_sets": 9,
@@ -348,7 +458,12 @@
     "all_wrong_pct_of_inputs": 0.10888888888888888,
     "set_folds_fused_above_oracle": 0,
     "set_folds_total": 45,
-    "max_fused_minus_oracle_pp": -0.07500000000000284
+    "max_fused_minus_oracle_pp": -0.07500000000000284,
+    "reproduction_of_registered_record": {
+     "max_abs_dev_pp": 0.0,
+     "set_folds_differing": 0,
+     "set_folds": 45
+    }
    },
    "class_conditional": {
     "fusion_sets": 9,
@@ -376,7 +491,12 @@
     "all_wrong_pct_of_inputs": 15.35318685309606,
     "set_folds_fused_above_oracle": 0,
     "set_folds_total": 40,
-    "max_fused_minus_oracle_pp": -5.040871934604908
+    "max_fused_minus_oracle_pp": -5.040871934604908,
+    "reproduction_of_registered_record": {
+     "max_abs_dev_pp": 0.0,
+     "set_folds_differing": 0,
+     "set_folds": 40
+    }
    },
    "mean_probs": {
     "fusion_sets": 8,
@@ -386,7 +506,12 @@
     "all_wrong_pct_of_inputs": 15.35318685309606,
     "set_folds_fused_above_oracle": 0,
     "set_folds_total": 40,
-    "max_fused_minus_oracle_pp": -6.494096276112629
+    "max_fused_minus_oracle_pp": -6.494096276112629,
+    "reproduction_of_registered_record": {
+     "max_abs_dev_pp": 0.0,
+     "set_folds_differing": 0,
+     "set_folds": 40
+    }
    },
    "class_conditional": {
     "fusion_sets": 8,
@@ -414,7 +539,12 @@
     "all_wrong_pct_of_inputs": 1.105072463768116,
     "set_folds_fused_above_oracle": 0,
     "set_folds_total": 45,
-    "max_fused_minus_oracle_pp": -0.5434782608695485
+    "max_fused_minus_oracle_pp": -0.5434782608695485,
+    "reproduction_of_registered_record": {
+     "max_abs_dev_pp": 0.0,
+     "set_folds_differing": 0,
+     "set_folds": 45
+    }
    },
    "mean_probs": {
     "fusion_sets": 9,
@@ -424,7 +554,12 @@
     "all_wrong_pct_of_inputs": 1.105072463768116,
     "set_folds_fused_above_oracle": 0,
     "set_folds_total": 45,
-    "max_fused_minus_oracle_pp": -0.6793478260869534
+    "max_fused_minus_oracle_pp": -0.6793478260869534,
+    "reproduction_of_registered_record": {
+     "max_abs_dev_pp": 0.0,
+     "set_folds_differing": 0,
+     "set_folds": 45
+    }
    },
    "class_conditional": {
     "fusion_sets": 9,
@@ -452,7 +587,12 @@
     "all_wrong_pct_of_inputs": 29.7094452247191,
     "set_folds_fused_above_oracle": 0,
     "set_folds_total": 40,
-    "max_fused_minus_oracle_pp": -19.543592744294912
+    "max_fused_minus_oracle_pp": -19.543592744294912,
+    "reproduction_of_registered_record": {
+     "max_abs_dev_pp": 0.0,
+     "set_folds_differing": 0,
+     "set_folds": 40
+    }
    },
    "mean_probs": {
     "fusion_sets": 8,
@@ -462,7 +602,12 @@
     "all_wrong_pct_of_inputs": 29.7094452247191,
     "set_folds_fused_above_oracle": 0,
     "set_folds_total": 40,
-    "max_fused_minus_oracle_pp": -13.575190169689868
+    "max_fused_minus_oracle_pp": -13.575190169689868,
+    "reproduction_of_registered_record": {
+     "max_abs_dev_pp": 0.0,
+     "set_folds_differing": 0,
+     "set_folds": 40
+    }
    },
    "class_conditional": {
     "fusion_sets": 8,
@@ -490,7 +635,12 @@
     "all_wrong_pct_of_inputs": 3.838041085840058,
     "set_folds_fused_above_oracle": 0,
     "set_folds_total": 40,
-    "max_fused_minus_oracle_pp": -7.889908256880744
+    "max_fused_minus_oracle_pp": -7.889908256880744,
+    "reproduction_of_registered_record": {
+     "max_abs_dev_pp": 0.0,
+     "set_folds_differing": 0,
+     "set_folds": 40
+    }
    },
    "mean_probs": {
     "fusion_sets": 8,
@@ -500,7 +650,12 @@
     "all_wrong_pct_of_inputs": 3.838041085840058,
     "set_folds_fused_above_oracle": 0,
     "set_folds_total": 40,
-    "max_fused_minus_oracle_pp": -2.658111824014668
+    "max_fused_minus_oracle_pp": -2.658111824014668,
+    "reproduction_of_registered_record": {
+     "max_abs_dev_pp": 0.0,
+     "set_folds_differing": 0,
+     "set_folds": 40
+    }
    },
    "class_conditional": {
     "fusion_sets": 8,
@@ -822,6 +977,7 @@
   ],
   "set_folds_per_rule": 930,
   "completed_in_commit_after": "6d44c09 (Oracle-bound audit complete: all 20 pools, three fusion rules)",
-  "note": "Earlier commits labelled 'partial' or 'in progress' were snapshots while the run was going; this file is the final result and the source of every number in Section VI-E9 and Supplementary Table S16."
+  "note": "Earlier commits labelled 'partial' or 'in progress' were snapshots while the run was going; this file is the final result and the source of every number in Section VI-E9 and Supplementary Table S16.",
+  "reproduction": "Every recomputed per-fold fused accuracy matches the registered record exactly for mean_logits and mean_probs in all 20 pools; for class_conditional the largest deviation is 0.112 pp. Entries for pools first run under the original script (which asserted exact agreement) were recomputed and filled in; all other audited numbers were identical on recomputation."
  }
 }

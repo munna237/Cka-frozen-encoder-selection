@@ -1,0 +1,51 @@
+{
+ "note": "EXPLORATORY (review response): matched-pair class-conditional fits at the registered 500-iteration budget",
+ "pools": {
+  "dtd": {
+   "classes": 47,
+   "matched_pairs": 2,
+   "fits": 20,
+   "stopped_at_limit": 0,
+   "max_iterations_used": 378
+  },
+  "eurosat": {
+   "classes": 10,
+   "matched_pairs": 7,
+   "fits": 40,
+   "stopped_at_limit": 0,
+   "max_iterations_used": 354
+  },
+  "pets": {
+   "classes": 37,
+   "matched_pairs": 3,
+   "fits": 25,
+   "stopped_at_limit": 0,
+   "max_iterations_used": 468
+  },
+  "aircraft": {
+   "classes": 100,
+   "matched_pairs": 2,
+   "fits": 25,
+   "stopped_at_limit": 25,
+   "max_iterations_used": 500
+  },
+  "bracs": {
+   "skipped": "encoders not in logits file: h_optimus_0, hibou_b, prov_gigapath, virchow2"
+  },
+  "sicapv2": {
+   "skipped": "encoders not in logits file: h_optimus_0, virchow2"
+  },
+  "mhist": {
+   "skipped": "encoders not in logits file: h_optimus_0, prov_gigapath, uni, uni2_h, virchow2"
+  },
+  "crc_val_7k": {
+   "skipped": "encoders not in logits file: h_optimus_0, hibou_b, prov_gigapath, uni, uni2_h, virchow2"
+  },
+  "nct_crc_100k": {
+   "skipped": "encoders not in logits file: h_optimus_0, hibou_b, prov_gigapath, uni, uni2_h, virchow2"
+  },
+  "pcam": {
+   "skipped": "encoders not in logits file: h_optimus_0, prov_gigapath, uni, uni2_h, virchow2"
+  }
+ }
+}
