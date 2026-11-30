@@ -12,9 +12,11 @@ B with each candidate added), every fusion rule, and every fold, it records:
   * rescued     of those, inputs the fused prediction gets right
   * fused_acc, oracle_acc  (fused accuracy may exceed the teacher-level oracle)
 
-Before anything is reported, every recomputed per-fold fused accuracy is asserted
-equal to the registered record (results/pools/<pool>.json: base_fold_acc and
-utility_per_fold), so the audit runs on exactly the registered predictions.
+Before anything is reported, every recomputed per-fold fused accuracy of the two
+parameter-free rules is asserted equal to the registered record (results/pools/
+<pool>.json: base_fold_acc and utility_per_fold). The class-conditional rule is
+refitted by L-BFGS, which can differ in the last prediction across scipy/BLAS builds;
+its largest deviation from the record is reported with its results.
 
 Inputs: the per-pool records in results/pools/ and the held-out logits
 (pools/<pool>_logits.npz, from heldout_logits.zip on Zenodo or the project Drive).
@@ -84,14 +86,22 @@ def audit_pool(rec, z, rules):
                              "rescued": int((~correct_any & fused_ok).sum()),
                              "fused_acc": float(fused_ok.mean() * 100), "oracle_acc": float(correct_any.mean() * 100)})
             per[name] = rows
-        # exact agreement with the registered records
+        # agreement with the registered records. The parameter-free rules must match
+        # exactly. The class-conditional rule is refitted by L-BFGS (often stopping at the
+        # registered iteration limit), so a different scipy/BLAS build can flip a near-tie
+        # prediction; its deviation from the record is measured and reported, not asserted.
         reg_base = np.asarray(rec["base_fold_acc"][rule])
         got_base = np.array([r["fused_acc"] for r in per["__base__"]])
-        assert np.allclose(got_base, reg_base, atol=1e-9), (rec["pool"], rule, "base", got_base, reg_base)
+        devs = [np.abs(got_base - reg_base)]
         for c in cands:
-            got_u = np.array([r["fused_acc"] for r in per[c]]) - got_base
-            reg_u = np.asarray(rec["utility_per_fold"][rule][c])
-            assert np.allclose(got_u, reg_u, atol=1e-9), (rec["pool"], rule, c, got_u, reg_u)
+            got_fused = np.array([r["fused_acc"] for r in per[c]])
+            reg_fused = reg_base + np.asarray(rec["utility_per_fold"][rule][c])
+            devs.append(np.abs(got_fused - reg_fused))
+        devs = np.concatenate(devs)
+        if rule != "class_conditional":
+            assert devs.max() < 1e-9, (rec["pool"], rule, "does not reproduce the registered record", devs.max())
+        reproduction = {"max_abs_dev_pp": float(devs.max()), "set_folds_differing": int((devs > 1e-9).sum()),
+                        "set_folds": int(devs.size)}
         # summaries
         allsets = [r for rows in per.values() for r in rows]
         n_tot = sum(r["n"] for r in allsets)
@@ -106,6 +116,7 @@ def audit_pool(rec, z, rules):
             "set_folds_fused_above_oracle": int(sum(e > 1e-12 for e in exceed)),
             "set_folds_total": len(exceed),
             "max_fused_minus_oracle_pp": float(max(exceed)),
+            "reproduction_of_registered_record": reproduction,
         }
     return out, []
 
