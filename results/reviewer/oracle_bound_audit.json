@@ -55,6 +55,16 @@
     "set_folds_fused_above_oracle": 0,
     "set_folds_total": 45,
     "max_fused_minus_oracle_pp": -5.997001499250388
+   },
+   "class_conditional": {
+    "fusion_sets": 9,
+    "folds": 5,
+    "rescued_pct_of_inputs": 1.416383389988669,
+    "rescued_pct_of_all_wrong": 8.312145511441424,
+    "all_wrong_pct_of_inputs": 17.03992534826368,
+    "set_folds_fused_above_oracle": 0,
+    "set_folds_total": 45,
+    "max_fused_minus_oracle_pp": -4.497751124437798
    }
   },
   "banking77": {
@@ -78,6 +88,16 @@
     "set_folds_fused_above_oracle": 0,
     "set_folds_total": 40,
     "max_fused_minus_oracle_pp": -1.1011011011011078
+   },
+   "class_conditional": {
+    "fusion_sets": 8,
+    "folds": 5,
+    "rescued_pct_of_inputs": 0.07255078554988492,
+    "rescued_pct_of_all_wrong": 1.6160490387294513,
+    "all_wrong_pct_of_inputs": 4.489392574802362,
+    "set_folds_fused_above_oracle": 0,
+    "set_folds_total": 40,
+    "max_fused_minus_oracle_pp": -1.3513513513513402
    }
   },
   "cifar100": {
