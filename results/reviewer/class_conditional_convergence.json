@@ -1,0 +1,67 @@
+{
+ "note": "EXPLORATORY (review response)",
+ "max_iter": 20000,
+ "pools": {
+  "food101": {
+   "budgets": {
+    "500": {
+     "fits": 15,
+     "converged": 11,
+     "max_iterations_used": 500,
+     "pair_diffs": {
+      "openclip_h14|dinov2_l": -0.0049999999999954525
+     }
+    },
+    "20000": {
+     "fits": 15,
+     "converged": 15,
+     "max_iterations_used": 551,
+     "pair_diffs": {
+      "openclip_h14|dinov2_l": -0.009999999999993747
+     }
+    }
+   },
+   "registered_pair_diffs": {
+    "openclip_h14|dinov2_l": -0.009999999999993747
+   },
+   "refit500_max_abs_dev_from_registered": 0.004999999999998294,
+   "candidates_refitted": [
+    "dinov2_l",
+    "openclip_h14"
+   ]
+  },
+  "aircraft": {
+   "budgets": {
+    "500": {
+     "fits": 25,
+     "converged": 0,
+     "max_iterations_used": 500,
+     "pair_diffs": {
+      "dinov2_b|openclip_h14": -3.5091013052032536,
+      "resnet50|vit_mae": 0.2399250825037967
+     }
+    },
+    "20000": {
+     "fits": 25,
+     "converged": 25,
+     "max_iterations_used": 1165,
+     "pair_diffs": {
+      "dinov2_b|openclip_h14": -3.389116252684471,
+      "resnet50|vit_mae": 0.2699100900000474
+     }
+    }
+   },
+   "registered_pair_diffs": {
+    "dinov2_b|openclip_h14": -3.5091013052032536,
+    "resnet50|vit_mae": 0.2399250825037967
+   },
+   "refit500_max_abs_dev_from_registered": 0.0,
+   "candidates_refitted": [
+    "dinov2_b",
+    "openclip_h14",
+    "resnet50",
+    "vit_mae"
+   ]
+  }
+ }
+}
