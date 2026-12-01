@@ -38,7 +38,8 @@ VERSION_NOTE = ("Version {version} ({date}): the code snapshot is updated to the
                 "code/class_conditional_convergence.py, code/class_conditional_cap_check.py, "
                 "code/secondary_and_weighting.py, code/unmatched_pairs.py) and their outputs in results/reviewer/. "
                 "Version 1.2 adds requirements-lock.txt (the pinned environment), the revision section of docs/REPRODUCE.md, "
-                "Supplementary Table S17 and one rounding rule (half up) for every printed rate. "
+                "Supplementary Table S17 and one rounding rule (half up) for every printed rate. Version 1.3 adds the "
+                "iteration-limit check of the six pathology pools (results/reviewer/class_conditional_cap_check.json). "
                 "The features and held-out logits are unchanged from version 1.0.")
 
 
@@ -53,6 +54,11 @@ def check_code_zip(path):
             missing.append("requirements-lock.txt")
         if "docs/REPRODUCE.md" not in top or b"## 1b. Revision analyses" not in z.read(top["docs/REPRODUCE.md"]):
             missing.append("docs/REPRODUCE.md section 1b")
+        cap = "results/reviewer/class_conditional_cap_check.json"
+        if cap not in top or b'"stopped_at_limit"' not in z.read(top[cap]) or b'"skipped"' in z.read(top[cap]):
+            missing.append(cap + " with the pathology rows")
+        if "results/reviewer/table_S17_oracle_counts.tex" not in top:
+            missing.append("results/reviewer/table_S17_oracle_counts.tex")
     if missing:
         raise RuntimeError(f"code snapshot lacks {missing}: download it again after the latest push")
     return sorted(names)
