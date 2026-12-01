@@ -37,5 +37,21 @@
    "set_folds_fused_above_oracle": "3/930",
    "max_fused_minus_oracle_pp": 0.025
   }
+ },
+ "controlled_study": {
+  "grid_405": {
+   "configs": 405,
+   "fused_above_oracle": 2,
+   "max_fused_minus_oracle_pp": 0.2,
+   "rho_headroom_gain": 0.797,
+   "rho_headroom_gain_without_exceedances": 0.794,
+   "rho_cka_gain": 0.044
+  },
+  "grid_125": {
+   "configs": 125,
+   "fused_above_oracle": 0,
+   "max_fused_minus_oracle_pp": -0.2,
+   "rho_cka_gain": -0.486
+  }
  }
 }

@@ -3,7 +3,8 @@
 Reads results/reviewer/oracle_bound_audit.json (written by code/oracle_bound_audit.py),
 refuses to run unless the audit is marked complete with all 20 pools and all three
 rules, and writes the LaTeX table exactly as it appears in the supplement, together
-with the maxima quoted in Section VI-E9 of the paper and in the response letter.
+with the maxima quoted in Section VI-E9 of the paper and in the response letter, and the
+oracle exceedances and correlations of the controlled study (Section VII) on both of its grids.
 
     python code/make_table_s16.py  ->  results/reviewer/table_S16_oracle.tex
                                        results/reviewer/oracle_quoted_numbers.json
@@ -61,9 +62,26 @@ def main():
                 "set_folds_fused_above_oracle": f"{sum(x['set_folds_fused_above_oracle'] for x in v.values())}/"
                                                 f"{sum(x['set_folds_total'] for x in v.values())}",
                 "max_fused_minus_oracle_pp": round(max(x["max_fused_minus_oracle_pp"] for x in v.values()), 3)}
-    json.dump({"source": "results/reviewer/oracle_bound_audit.json (status: complete)", "by_rule": q},
+    # controlled study (Section VII): both grids, learned class-conditional rule
+    import pandas as pd
+    from scipy.stats import spearmanr
+    pr = os.path.join(REPO, "pilot", "results")
+    c = pd.read_csv(os.path.join(pr, "criteria_results.csv"))      # 405-configuration competence grid (VII-B, VII-D)
+    d = pd.read_csv(os.path.join(pr, "dissoc_results.csv"))        # 125-configuration grid (VII-C)
+    ec = c["gain"] - c["headroom"]
+    ed = d["fused_acc"] - (1 - d["double_fault"])
+    sim = {"grid_405": {"configs": len(c), "fused_above_oracle": int((ec > 1e-12).sum()),
+                        "max_fused_minus_oracle_pp": round(100 * float(ec.max()), 3),
+                        "rho_headroom_gain": round(float(spearmanr(c["headroom"], c["gain"])[0]), 3),
+                        "rho_headroom_gain_without_exceedances": round(float(spearmanr(c["headroom"][ec <= 1e-12], c["gain"][ec <= 1e-12])[0]), 3),
+                        "rho_cka_gain": round(float(spearmanr(c["cka"], c["gain"])[0]), 3)},
+           "grid_125": {"configs": len(d), "fused_above_oracle": int((ed > 1e-12).sum()),
+                        "max_fused_minus_oracle_pp": round(100 * float(ed.max()), 3),
+                        "rho_cka_gain": round(float(spearmanr(d["cka"], d["gain"])[0]), 3)}}
+    json.dump({"source": "results/reviewer/oracle_bound_audit.json (status: complete)", "by_rule": q,
+               "controlled_study": sim},
               open(os.path.join(RD, "oracle_quoted_numbers.json"), "w"), indent=1)
-    print(json.dumps(q, indent=1))
+    print(json.dumps({"by_rule": q, "controlled_study": sim}, indent=1))
 
 
 if __name__ == "__main__":
