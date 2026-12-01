@@ -27,8 +27,8 @@ authors:
 repository-code: "https://github.com/munna237/Cka-frozen-encoder-selection"
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.24718177"
-    description: "Frozen features, held-out logits and code snapshot (Zenodo, version 1.1)"
+    value: "10.5281/zenodo.24377081"
+    description: "Frozen features, held-out logits and code snapshot (Zenodo, all versions)"
 license: MIT
 preferred-citation:
   type: article
