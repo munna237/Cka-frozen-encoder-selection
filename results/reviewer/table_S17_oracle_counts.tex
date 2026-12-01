@@ -1,0 +1,35 @@
+\begin{table}[!htb]
+\caption{Exploratory: the counts behind Table~S16, by pool. Input--set total: inputs $\times$ fusion sets, the denominator of the ``\% all'' columns of Table~S16 (each fusion set covers every input once across the folds). All-wrong: input--set pairs on which every teacher in the set is top-1 incorrect, the denominator of the ``\% all-wrong'' columns; it depends on the teacher set only, not on the fusion rule. Rescued: those on which the fused prediction is correct, the numerator of both. Set-folds: the denominator of the $>$Oracle columns.}
+\label{tab:oracle-counts}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{l rrrr rrr r}
+\toprule
+& & & & & \multicolumn{3}{c}{\textbf{Rescued}} & \\
+\cmidrule(lr){6-8}
+\textbf{Pool} & \textbf{Inputs} & \textbf{Sets} & \shortstack{\textbf{Input--set}\\\textbf{total}} & \textbf{All-wrong} & \shortstack{\textbf{Logit}\\\textbf{avg.}} & \shortstack{\textbf{Prob.}\\\textbf{avg.}} & \shortstack{\textbf{Class-}\\\textbf{cond.}} & \textbf{Set-folds} \\
+\midrule
+BRACS & 3,969 & 11 & 43,659 & 6,599 & 696 & 9 & 221 & 55 \\
+SICAPv2 & 12,081 & 11 & 132,891 & 8,898 & 2,088 & 4 & 462 & 55 \\
+MHIST & 3,152 & 11 & 34,672 & 1,635 & 583 & 0 & 0 & 55 \\
+CRC-VAL-HE-7K & 7,180 & 11 & 78,980 & 10 & 2 & 0 & 0 & 55 \\
+NCT-CRC-HE-100K & 20,000 & 11 & 220,000 & 308 & 11 & 0 & 4 & 55 \\
+PCam & 19,611 & 11 & 215,721 & 11,350 & 1,008 & 0 & 1,636 & 55 \\
+DTD & 1,880 & 9 & 16,920 & 1,656 & 102 & 16 & 120 & 45 \\
+FGVC-Aircraft & 3,334 & 9 & 30,006 & 5,113 & 437 & 45 & 425 & 45 \\
+EuroSAT & 20,000 & 9 & 180,000 & 1,169 & 66 & 2 & 35 & 45 \\
+Oxford Pets & 3,680 & 9 & 33,120 & 366 & 10 & 0 & 25 & 45 \\
+Food-101 & 20,000 & 9 & 180,000 & 9,329 & 536 & 33 & 349 & 45 \\
+CIFAR-100 & 20,000 & 9 & 180,000 & 6,918 & 356 & 31 & 263 & 45 \\
+GTSRB & 20,000 & 9 & 180,000 & 196 & 42 & 1 & 32 & 45 \\
+Country211 & 20,000 & 9 & 180,000 & 106,774 & 3,902 & 282 & 3,971 & 45 \\
+Emotion & 16,000 & 8 & 128,000 & 15,836 & 2,856 & 119 & 626 & 40 \\
+AG News & 20,000 & 8 & 160,000 & 7,793 & 138 & 11 & 56 & 40 \\
+Banking77 & 9,993 & 8 & 79,944 & 3,589 & 182 & 6 & 58 & 40 \\
+TREC & 5,452 & 8 & 43,616 & 1,674 & 217 & 1 & 71 & 40 \\
+20 Newsgroups & 11,014 & 8 & 88,112 & 13,528 & 632 & 25 & 591 & 40 \\
+SST-5 & 8,544 & 8 & 68,352 & 20,307 & 1,733 & 163 & 727 & 40 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -19,6 +19,7 @@ The six gated pathology encoders' features and logits are not redistributed; see
 
 ```bash
 pip install -r requirements.txt        # numpy, scipy, statsmodels, ...; no GPU or torch needed
+# exact environment of the last run: pip install -r requirements-lock.txt (see docs/REPRODUCE.md)
 python code/verify_v3.py --root .        # exit code 0 = all 55 checks passed
 ```
 

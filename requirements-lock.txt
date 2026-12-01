@@ -1,0 +1,21 @@
+# Exact environment in which the verification gate, the review-response scripts and the
+# oracle audit of the vision and text pools were last run (Linux x86_64, CPU).
+# Python 3.13.18; NumPy and SciPy wheels from PyPI (OpenBLAS 0.3.34 bundled).
+#
+#   pip install -r requirements-lock.txt
+#
+# What this environment reproduces (docs/REPRODUCE.md, section 1b):
+#   * verify_v3.py: 55/55 checks pass.
+#   * every repository-only review script reproduces its committed output byte for byte.
+#   * the two parameter-free fusion rules reproduce every registered per-fold accuracy exactly.
+#   * the class-conditional rule (L-BFGS) reproduces 582 of the 600 vision/text set-folds exactly;
+#     the other 18 differ by one input each (at most 0.045 points). The registered fits were run
+#     on Google Colab, whose library versions were not recorded, so no pinned environment is
+#     known to reproduce every class-conditional fit exactly.
+numpy==2.5.3
+scipy==1.18.1
+scikit-learn==1.9.1
+statsmodels==0.15.0
+pandas==3.0.5
+matplotlib==3.11.2
+requests==2.34.2

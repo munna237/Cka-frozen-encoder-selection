@@ -34,6 +34,18 @@ HEAD = r"""\begin{table}[!htb]
 \cmidrule(lr){2-4} \cmidrule(lr){5-7} \cmidrule(lr){8-10}
 \textbf{Pool} & """ + " & ".join([r"\shortstack{\textbf{Rescued,}\\\textbf{\% all}} & \shortstack{\textbf{Rescued,}\\\textbf{\% all-wrong}} & \textbf{$>$Oracle}"] * 3) + r""" \\
 \midrule"""
+HEAD17 = r"""\begin{table}[!htb]
+\caption{Exploratory: the counts behind Table~S16, by pool. Input--set total: inputs $\times$ fusion sets, the denominator of the ``\% all'' columns of Table~S16 (each fusion set covers every input once across the folds). All-wrong: input--set pairs on which every teacher in the set is top-1 incorrect, the denominator of the ``\% all-wrong'' columns; it depends on the teacher set only, not on the fusion rule. Rescued: those on which the fused prediction is correct, the numerator of both. Set-folds: the denominator of the $>$Oracle columns.}
+\label{tab:oracle-counts}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{l rrrr rrr r}
+\toprule
+& & & & & \multicolumn{3}{c}{\textbf{Rescued}} & \\
+\cmidrule(lr){6-8}
+\textbf{Pool} & \textbf{Inputs} & \textbf{Sets} & \shortstack{\textbf{Input--set}\\\textbf{total}} & \textbf{All-wrong} & \shortstack{\textbf{Logit}\\\textbf{avg.}} & \shortstack{\textbf{Prob.}\\\textbf{avg.}} & \shortstack{\textbf{Class-}\\\textbf{cond.}} & \textbf{Set-folds} \\
+\midrule"""
 TAIL = "\\bottomrule\n\\end{tabular}\n\\end{table}"
 
 
@@ -51,6 +63,28 @@ def main():
                       f"{s['set_folds_fused_above_oracle']}/{s['set_folds_total']}"]
         rows.append(label + " & " + " & ".join(cells) + r" \\")
     open(os.path.join(RD, "table_S16_oracle.tex"), "w").write(HEAD + "\n" + "\n".join(rows) + "\n" + TAIL + "\n")
+
+    # Table S17: the counts behind S16. Every fusion set covers each input once across the
+    # folds, so the input-set total is n_inputs x fusion_sets; the counts are recovered from
+    # the stored rates and must be integers (asserted), so they are exact, not rounded.
+    crow = []
+    for key, label in ORDER:
+        rec = json.load(open(os.path.join(REPO, "results", "pools", f"{key}.json")))
+        v = a["pools"][key]
+        n, sets = int(rec["n_inputs"]), int(v["mean_logits"]["fusion_sets"])
+        tot = n * sets
+
+        def count(pct):
+            x = pct * tot / 100
+            assert abs(x - round(x)) < 1e-6, (key, pct, x)
+            return int(round(x))
+        aw = count(v["mean_logits"]["all_wrong_pct_of_inputs"])
+        for r in RULES:     # the all-wrong count depends only on the teacher set, not on the rule
+            assert count(v[r]["all_wrong_pct_of_inputs"]) == aw and v[r]["fusion_sets"] == sets
+        resc = [count(v[r]["rescued_pct_of_inputs"]) for r in RULES]
+        crow.append(f"{label} & {n:,} & {sets} & {tot:,} & {aw:,} & " + " & ".join(f"{x:,}" for x in resc)
+                    + f" & {v['mean_logits']['set_folds_total']}" + r" \\")
+    open(os.path.join(RD, "table_S17_oracle_counts.tex"), "w").write(HEAD17 + "\n" + "\n".join(crow) + "\n" + TAIL + "\n")
 
     q = {}
     for r in RULES:
