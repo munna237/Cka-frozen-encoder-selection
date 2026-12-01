@@ -7,7 +7,11 @@
 - **`features_provenance/`:** for every (dataset, encoder) pair, the encoder source, weight checksum,
   preprocessing, pooling, load report, feature statistics and extraction time.
 
-## On Zenodo (DOI [`10.5281/zenodo.24377082`](https://doi.org/10.5281/zenodo.24377082); CC BY-NC 4.0)
+## On Zenodo (DOI [`10.5281/zenodo.24718177`](https://doi.org/10.5281/zenodo.24718177), version 1.1; CC BY-NC 4.0)
+
+Version 1.1 updates only the code snapshot to the revised manuscript; the features and held-out logits are those of
+version 1.0 ([`10.5281/zenodo.24377082`](https://doi.org/10.5281/zenodo.24377082)). The concept DOI
+[`10.5281/zenodo.24377081`](https://doi.org/10.5281/zenodo.24377081) always resolves to the latest version.
 - **`features_<dataset>.zip`:** `<dataset>/<encoder>.npy` (float32, rows in manifest order) and its provenance
   `.json`.
 - **`heldout_logits.zip`:** `pools/<dataset>_logits.npz`, the per-fold held-out probe logits of every encoder, with
@@ -23,8 +27,8 @@ is verifiable; regenerating their features needs each model from its authors.
 `code/fetch_features.py` downloads, verifies and unpacks the record:
 
 ```bash
-python code/fetch_features.py --record 24377082 --root ~/cka_study            # everything
-python code/fetch_features.py --record 24377082 --root ~/cka_study --only dtd # one dataset + the logits
+python code/fetch_features.py --record 24718177 --root ~/cka_study            # everything
+python code/fetch_features.py --record 24718177 --root ~/cka_study --only dtd # one dataset + the logits
 ```
 
 `notebooks/09_export_features_to_zenodo.ipynb`
