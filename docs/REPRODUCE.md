@@ -48,9 +48,10 @@ Table S17 rounded that way.
 
 **Gated encoders.** The Zenodo record holds the logits of 170 of the 206 dataset-encoder pairs. The other 36 are
 the six gated pathology encoders, which must be regenerated (section 3). Without them the pathology pools cannot be
-audited from the public archive: `class_conditional_cap_check.py` skips them, and the paper reports them as not
-rechecked. The committed pathology results of the oracle audit were produced on the project Drive, which holds
-every encoder (`results/reviewer/oracle_bound_audit_pathology_drive.json`).
+audited from the public archive, and `oracle_bound_audit.py` and `class_conditional_cap_check.py` list them as
+skipped. The committed pathology results of both were produced with the same scripts on the project Drive, which
+holds every encoder (`results/reviewer/oracle_bound_audit_pathology_drive.json`, and the pathology entries of
+`results/reviewer/class_conditional_cap_check.json`).
 
 **Library versions.** `requirements.txt` gives minimum versions; `requirements-lock.txt` pins the environment in
 which all of the above was last run (Python 3.13, Linux x86_64). In it the gate passes, the repository-only scripts

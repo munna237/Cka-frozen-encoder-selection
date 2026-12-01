@@ -30,22 +30,56 @@
    "max_iterations_used": 500
   },
   "bracs": {
-   "skipped": "encoders not in logits file: h_optimus_0, hibou_b, prov_gigapath, virchow2"
+   "classes": 7,
+   "matched_pairs": 2,
+   "fits": 20,
+   "stopped_at_limit": 0,
+   "max_iterations_used": 243,
+   "run_on": "project Drive logits (all encoders, gated included), Google Colab, 2026-12-01"
   },
   "sicapv2": {
-   "skipped": "encoders not in logits file: h_optimus_0, virchow2"
+   "classes": 4,
+   "matched_pairs": 1,
+   "fits": 15,
+   "stopped_at_limit": 0,
+   "max_iterations_used": 107,
+   "run_on": "project Drive logits (all encoders, gated included), Google Colab, 2026-12-01"
   },
   "mhist": {
-   "skipped": "encoders not in logits file: h_optimus_0, prov_gigapath, uni, uni2_h, virchow2"
+   "classes": 2,
+   "matched_pairs": 6,
+   "fits": 40,
+   "stopped_at_limit": 0,
+   "max_iterations_used": 11,
+   "run_on": "project Drive logits (all encoders, gated included), Google Colab, 2026-12-01"
   },
   "crc_val_7k": {
-   "skipped": "encoders not in logits file: h_optimus_0, hibou_b, prov_gigapath, uni, uni2_h, virchow2"
+   "classes": 9,
+   "matched_pairs": 13,
+   "fits": 50,
+   "stopped_at_limit": 0,
+   "max_iterations_used": 41,
+   "run_on": "project Drive logits (all encoders, gated included), Google Colab, 2026-12-01"
   },
   "nct_crc_100k": {
-   "skipped": "encoders not in logits file: h_optimus_0, hibou_b, prov_gigapath, uni, uni2_h, virchow2"
+   "classes": 9,
+   "matched_pairs": 10,
+   "fits": 50,
+   "stopped_at_limit": 0,
+   "max_iterations_used": 109,
+   "run_on": "project Drive logits (all encoders, gated included), Google Colab, 2026-12-01"
   },
   "pcam": {
-   "skipped": "encoders not in logits file: h_optimus_0, prov_gigapath, uni, uni2_h, virchow2"
+   "classes": 2,
+   "matched_pairs": 3,
+   "fits": 25,
+   "stopped_at_limit": 0,
+   "max_iterations_used": 14,
+   "run_on": "project Drive logits (all encoders, gated included), Google Colab, 2026-12-01"
   }
+ },
+ "sources": {
+  "dtd, eurosat, pets, aircraft": "Zenodo heldout_logits.zip, repository environment (requirements-lock.txt)",
+  "pathology pools": "project Drive logits incl. the six gated encoders, Colab; same script from GitHub main"
  }
 }
