@@ -12,6 +12,10 @@ oracle exceedances and correlations of the controlled study (Section VII) on bot
 
 import json
 import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from oracle_bound_audit import fmt  # noqa: E402  one rounding rule (half up) for every printed number
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RD = os.path.join(REPO, "results", "reviewer")
@@ -59,7 +63,7 @@ def main():
         cells = []
         for r in RULES:
             s = a["pools"][key][r]
-            cells += [f"{s['rescued_pct_of_inputs']:.2f}", f"{(s['rescued_pct_of_all_wrong'] or 0):.1f}",
+            cells += [fmt(s['rescued_pct_of_inputs'], 2), fmt(s['rescued_pct_of_all_wrong'] or 0, 1),
                       f"{s['set_folds_fused_above_oracle']}/{s['set_folds_total']}"]
         rows.append(label + " & " + " & ".join(cells) + r" \\")
     open(os.path.join(RD, "table_S16_oracle.tex"), "w").write(HEAD + "\n" + "\n".join(rows) + "\n" + TAIL + "\n")

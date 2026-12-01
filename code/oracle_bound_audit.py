@@ -49,6 +49,15 @@ import fusion  # noqa: E402
 RULES = ("mean_logits", "mean_probs", "class_conditional")
 
 
+def fmt(x, nd, sign=False):
+    """Round half up at nd decimals, the one rule used for every printed number. Rates here are
+    exact multiples of 1/n, so x is first written to 9 decimals, which removes binary floating-point
+    noise (0.035 stored as 0.034999...) before rounding."""
+    from decimal import Decimal, ROUND_HALF_UP
+    d = Decimal(f"{x:.9f}").quantize(Decimal(1).scaleb(-nd), rounding=ROUND_HALF_UP)
+    return f"{d:+}" if sign else f"{d}"
+
+
 def fold_fused(Z, members, m, y, rule, seed):
     Zva = [Z[b][m] for b in members]
     if rule == "class_conditional":
@@ -167,7 +176,8 @@ def write_md(res):
     L += [
          "Rescued: inputs on which every teacher in the fusion set is top-1 incorrect but the fused prediction is "
          "correct, over every fusion set of the registered analysis (base, and base plus each candidate) and every "
-         "fold. Above oracle: set-folds whose fused accuracy exceeds the teacher-level oracle.", "",
+         "fold. Above oracle: set-folds whose fused accuracy exceeds the teacher-level oracle. Every number is "
+         "rounded half up (oracle_bound_audit.fmt).", "",
          "| pool | domain | rule | rescued (% of all inputs) | rescued (% of the inputs every teacher in the set misclassifies) | above oracle | max fused - oracle (pp) |",
          "|---|---|---|---|---|---|---|"]
     for p, v in res["pools"].items():
@@ -175,9 +185,9 @@ def write_md(res):
             if rule not in v:
                 continue
             s = v[rule]
-            L.append(f"| {p} | {v['domain']} | {rule} | {s['rescued_pct_of_inputs']:.2f} | "
-                     f"{(s['rescued_pct_of_all_wrong'] or 0):.1f} | {s['set_folds_fused_above_oracle']}/{s['set_folds_total']} | "
-                     f"{s['max_fused_minus_oracle_pp']:+.2f} |")
+            L.append(f"| {p} | {v['domain']} | {rule} | {fmt(s['rescued_pct_of_inputs'], 2)} | "
+                     f"{fmt(s['rescued_pct_of_all_wrong'] or 0, 1)} | {s['set_folds_fused_above_oracle']}/{s['set_folds_total']} | "
+                     f"{fmt(s['max_fused_minus_oracle_pp'], 3, sign=True)} |")
     if res["unauditable"]:
         L += ["", "Not audited: " + "; ".join(f"{p} ({w})" for p, w in res["unauditable"].items())]
     open(os.path.join(REPO, "results", "reviewer", "oracle_bound_audit.md"), "w").write("\n".join(L) + "\n")

@@ -14,40 +14,52 @@ registration. Exit code 0 means all 55 checks passed.
 The primary-pair random-intercept model is degenerate by design (one observation per pool). The gate checks it
 for the documented degeneracy instead of comparing optimiser noise.
 
-## 1b. Review-response analyses (revision, December 2026)
+## 1b. Revision analyses (review response, December 2026)
 
-From this repository alone, on a CPU, each in about a second:
-
-```bash
-python code/secondary_and_weighting.py   # secondary fusion rules, pool weighting (Section VI-E8; Supplementary Table S15)
-python code/unmatched_pairs.py           # unmatched pairs across the 20 pools (Section VI-E2; Table 9)
-python code/matched_composition.py       # where the matched pairs sit relative to the base (Section VI-A)
-python code/make_table_s16.py            # Supplementary Tables S16-S17 and every number quoted in Section VI-E9,
-                                         # from the committed audit output; controlled-study oracle checks (VII-D)
-```
-
-From the held-out logits (`heldout_logits.zip` on Zenodo; see section 2 for the download):
+Seven scripts produce every number added in the revision. Install the pinned environment, then run them from the
+repository root:
 
 ```bash
-python code/oracle_bound_audit.py --logits <dir with <pool>_logits.npz>                  # Section VI-E9
-python code/class_conditional_convergence.py --logits <dir> --pools aircraft cifar100 food101   # Section VI-E8
-python code/class_conditional_cap_check.py --logits <dir> --pools dtd eurosat pets aircraft     # Section IV-E
+pip install -r requirements-lock.txt
 ```
 
-The Zenodo record holds the logits of 170 of the 206 dataset-encoder pairs. The other 36 are the six gated
-pathology encoders, which must be regenerated (section 3); without them the pathology pools cannot be audited, which
-is why `class_conditional_cap_check.py` skips them and why the paper reports them as not rechecked. The committed
-pathology results of the oracle audit were produced on the project Drive, which holds every encoder
-(`results/reviewer/oracle_bound_audit_pathology_drive.json`).
+| Script and exact command | Paper | Committed output | Needs |
+|---|---|---|---|
+| `python code/secondary_and_weighting.py` | VI-E8, Suppl. Table S15 | `results/reviewer/secondary_and_weighting.{json,md}` | repository only |
+| `python code/unmatched_pairs.py` | VI-E2, Table 9 | `results/reviewer/unmatched_pairs.{json,md}` | repository only |
+| `python code/matched_composition.py` | VI-A (composition paragraph) | `results/reviewer/matched_composition.json` | repository only |
+| `python code/make_table_s16.py` | VI-E9, VII-D, Suppl. Tables S16-S17 | `results/reviewer/table_S16_oracle.tex`, `table_S17_oracle_counts.tex`, `oracle_quoted_numbers.json` | repository only (reads the committed audit output) |
+| `python code/oracle_bound_audit.py --logits $LOGITS` | VI-E9, Suppl. Tables S16-S17 | `results/reviewer/oracle_bound_audit.{json,md}` | held-out logits |
+| `python code/class_conditional_convergence.py --logits $LOGITS --pools aircraft cifar100 food101` | VI-E8, Suppl. Table S15 (converged row) | `results/reviewer/class_conditional_convergence.json` | held-out logits |
+| `python code/class_conditional_cap_check.py --logits $LOGITS --pools dtd eurosat pets aircraft` | IV-E, VI-E8 | `results/reviewer/class_conditional_cap_check.json` | held-out logits |
+
+The four repository-only scripts take about a second each on a CPU and reproduce their committed outputs exactly in
+the pinned environment. The other three need the held-out logits:
+
+```bash
+python code/fetch_features.py --record 24718177 --root ~/cka_study --only dtd   # one small dataset + all held-out logits
+LOGITS=~/cka_study/TMLR_v3/results/pools                                          # holds <pool>_logits.npz
+```
+
+The class-conditional refits dominate their run time: tens of minutes per high-class pool on the two-core machine
+we used, seconds to minutes for the others. Every printed rate is rounded half up by
+one function (`oracle_bound_audit.fmt`), so every percentage in Table S16 equals the ratio of the integer counts in
+Table S17 rounded that way.
+
+**Gated encoders.** The Zenodo record holds the logits of 170 of the 206 dataset-encoder pairs. The other 36 are
+the six gated pathology encoders, which must be regenerated (section 3). Without them the pathology pools cannot be
+audited from the public archive: `class_conditional_cap_check.py` skips them, and the paper reports them as not
+rechecked. The committed pathology results of the oracle audit were produced on the project Drive, which holds
+every encoder (`results/reviewer/oracle_bound_audit_pathology_drive.json`).
 
 **Library versions.** `requirements.txt` gives minimum versions; `requirements-lock.txt` pins the environment in
-which all of the above was last run. In it the gate passes, the repository-only scripts reproduce their committed
-outputs exactly, and the parameter-free fusion rules reproduce every registered fused accuracy exactly. The
-class-conditional rule is refitted by L-BFGS and a near-tie prediction can resolve differently across library
-builds: in the pinned environment 18 of the 600 vision and text set-folds differ from the registered record by one
-input (at most 0.045 points); on Colab one of the 330 pathology set-folds differs (BRACS, 0.11 points). The library
-versions of the registered Colab run were not recorded, so we cannot name an environment that reproduces every
-class-conditional fit exactly. `verify_v3.py` prints the versions it runs with.
+which all of the above was last run (Python 3.13, Linux x86_64). In it the gate passes, the repository-only scripts
+reproduce their committed outputs exactly, and the parameter-free fusion rules reproduce every registered fused
+accuracy exactly. The class-conditional rule is refitted by L-BFGS, and a near-tie prediction can resolve
+differently across library builds: in the pinned environment 18 of the 600 vision and text set-folds differ from
+the registered record by one input (at most 0.045 points); on Colab one of the 330 pathology set-folds differs
+(BRACS, 0.11 points). The library versions of the registered Colab run were not recorded, so we cannot name an
+environment that reproduces every class-conditional fit exactly. `verify_v3.py` prints the versions it runs with.
 
 ## 2. Exploratory analyses, from the published features (CPU; about an hour)
 

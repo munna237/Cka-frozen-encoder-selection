@@ -37,6 +37,8 @@ VERSION_NOTE = ("Version {version} ({date}): the code snapshot is updated to the
                 "review-response analyses (code/oracle_bound_audit.py, code/make_table_s16.py, "
                 "code/class_conditional_convergence.py, code/class_conditional_cap_check.py, "
                 "code/secondary_and_weighting.py, code/unmatched_pairs.py) and their outputs in results/reviewer/. "
+                "Version 1.2 adds requirements-lock.txt (the pinned environment), the revision section of docs/REPRODUCE.md, "
+                "Supplementary Table S17 and one rounding rule (half up) for every printed rate. "
                 "The features and held-out logits are unchanged from version 1.0.")
 
 
@@ -45,6 +47,12 @@ def check_code_zip(path):
     with zipfile.ZipFile(path) as z:
         names = {os.path.basename(n) for n in z.namelist() if "/code/" in n}
     missing = [s for s in REQUIRED_SCRIPTS if s not in names]
+    with zipfile.ZipFile(path) as z:
+        top = {n.split("/", 1)[1]: n for n in z.namelist() if "/" in n}
+        if "requirements-lock.txt" not in top:
+            missing.append("requirements-lock.txt")
+        if "docs/REPRODUCE.md" not in top or b"## 1b. Revision analyses" not in z.read(top["docs/REPRODUCE.md"]):
+            missing.append("docs/REPRODUCE.md section 1b")
     if missing:
         raise RuntimeError(f"code snapshot lacks {missing}: download it again after the latest push")
     return sorted(names)
@@ -126,7 +134,10 @@ def new_version(token, record_id, code_zip, version="1.1", publish=False, sandbo
         text = fix_text(readme.decode("utf-8"))
         note = VERSION_NOTE.format(version=version, date=date)
         if note not in text:
-            text = text.rstrip("\n") + "\n\n## Version history\n\n" + note + "\n"
+            if "## Version history" in text:
+                text = text.rstrip("\n") + "\n\n" + note + "\n"
+            else:
+                text = text.rstrip("\n") + "\n\n## Version history\n\n" + note + "\n"
         rp = os.path.join(workdir, "README.md")
         with open(rp, "w", encoding="utf-8") as fh:
             fh.write(text)
