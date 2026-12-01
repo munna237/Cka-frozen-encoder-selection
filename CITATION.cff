@@ -11,7 +11,7 @@ authors:
     affiliation: North South University
   - family-names: Tulona
     given-names: Reefka Fabliha
-    affiliation: East West University
+    affiliation: Independent University, Bangladesh
   - family-names: Jawad
     given-names: Md Asef
     affiliation: North South University
@@ -24,7 +24,7 @@ authors:
   - family-names: Chowdhury
     given-names: Arvid
     affiliation: North South University
-repository-code: "https://github.com/munna237/cka-frozen-encoder-selection"
+repository-code: "https://github.com/munna237/Cka-frozen-encoder-selection"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.24377082"
