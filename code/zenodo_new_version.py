@@ -160,7 +160,7 @@ def new_version(token, record_id, code_zip, version="1.1", publish=False, sandbo
     files = sorted(f["filename"] for f in zc.get(dep["id"]).get("files", []))
     if verbose:
         print(f"\nfiles in the new version ({len(files)}):", ", ".join(files))
-        print(f"published version 1 DOI : {pub.get('doi')}")
+        print(f"version it was made from: {pub.get('doi')}")
         print(f"new version DOI         : {doi}")
         print(f"concept DOI (all versions, always the latest): {concept}")
     if publish:
