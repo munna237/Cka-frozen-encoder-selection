@@ -16,7 +16,7 @@ for the documented degeneracy instead of comparing optimiser noise.
 
 ## 1b. Revision analyses (review response, December 2026)
 
-Seven scripts produce every number added in the revision. Install the pinned environment, then run them from the
+Eight scripts produce every number added in the revisions. Install the pinned environment, then run them from the
 repository root:
 
 ```bash
@@ -28,12 +28,13 @@ pip install -r requirements-lock.txt
 | `python code/secondary_and_weighting.py` | VI-E8, Suppl. Table S15 | `results/reviewer/secondary_and_weighting.{json,md}` | repository only |
 | `python code/unmatched_pairs.py` | VI-E2, Table 9 | `results/reviewer/unmatched_pairs.{json,md}` | repository only |
 | `python code/matched_composition.py` | VI-A (composition paragraph) | `results/reviewer/matched_composition.json` | repository only |
+| `python code/tost_wild_cluster_bootstrap.py` | VI-E3, Suppl. Table S18 | `results/reviewer/tost_wild_cluster_bootstrap.{csv,md}` | repository only |
 | `python code/make_table_s16.py` | VI-E9, VII-D, Suppl. Tables S16-S17 | `results/reviewer/table_S16_oracle.tex`, `table_S17_oracle_counts.tex`, `oracle_quoted_numbers.json` | repository only (reads the committed audit output) |
 | `python code/oracle_bound_audit.py --logits $LOGITS` | VI-E9, Suppl. Tables S16-S17 | `results/reviewer/oracle_bound_audit.{json,md}` | held-out logits |
 | `python code/class_conditional_convergence.py --logits $LOGITS --pools aircraft cifar100 food101` | VI-E8, Suppl. Table S15 (converged row) | `results/reviewer/class_conditional_convergence.json` | held-out logits |
 | `python code/class_conditional_cap_check.py --logits $LOGITS --pools dtd eurosat pets aircraft` | IV-E, VI-E8 | `results/reviewer/class_conditional_cap_check.json` | held-out logits |
 
-The four repository-only scripts take about a second each on a CPU and reproduce their committed outputs exactly in
+The five repository-only scripts take a few seconds each on a CPU and reproduce their committed outputs exactly in
 the pinned environment. The other three need the held-out logits:
 
 ```bash
